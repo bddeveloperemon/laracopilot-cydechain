@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'John Developer - Full Stack Developer & UI/UX Designer')
+@section('title', ($hero ? $hero->name . ' - ' . $hero->job_title : 'Portfolio'))
 
 @section('content')
 
@@ -31,48 +31,71 @@
         </div>
 
         <!-- Name and Title -->
+        @if($hero)
         <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-200 to-pink-200">
-            John Developer
+            {{ $hero->name }}
         </h1>
         <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-purple-200">
-            Full Stack Developer & UI/UX Designer
+            {{ $hero->job_title }}
         </h2>
         <p class="text-xl md:text-2xl mb-8 text-purple-100 max-w-3xl mx-auto leading-relaxed">
-            Crafting innovative digital experiences with modern technologies. 
-            Passionate about creating scalable solutions that make a difference.
+            {{ $hero->description }}
         </p>
+        @else
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-200 to-pink-200">
+            Welcome to My Portfolio
+        </h1>
+        <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-purple-200">
+            Developer & Designer
+        </h2>
+        <p class="text-xl md:text-2xl mb-8 text-purple-100 max-w-3xl mx-auto leading-relaxed">
+            Crafting innovative digital experiences with modern technologies.
+        </p>
+        @endif
 
         <!-- CTA Buttons -->
         <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href="#projects" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-                View My Work
+            @if($hero && $hero->primary_button_text)
+            <a href="{{ $hero->primary_button_url ?: '#projects' }}" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                {{ $hero->primary_button_text }}
             </a>
-            <a href="#contact" class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition-all duration-300">
-                Get In Touch
+            @endif
+            @if($hero && $hero->secondary_button_text)
+            <a href="{{ $hero->secondary_button_url ?: '#contact' }}" class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition-all duration-300">
+                {{ $hero->secondary_button_text }}
             </a>
+            @endif
         </div>
 
         <!-- Quick Contact Info -->
+        @if($contact)
         <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 text-purple-200">
+            @if($contact->email)
             <div class="flex items-center space-x-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 7.89a2 2 0 002.83 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                 </svg>
-                <span>john@developer.com</span>
+                <span>{{ $contact->email }}</span>
             </div>
+            @endif
+            @if($contact->address)
             <div class="flex items-center space-x-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                 </svg>
-                <span>San Francisco, CA</span>
+                <span>{{ $contact->address }}</span>
             </div>
+            @endif
+            @if($contact->phone)
             <div class="flex items-center space-x-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                 </svg>
-                <span>+1 (555) 123-4567</span>
+                <span>{{ $contact->phone }}</span>
             </div>
+            @endif
         </div>
+        @endif
     </div>
 
     <!-- Scroll Indicator -->
